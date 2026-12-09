@@ -148,7 +148,7 @@ syncWallets();
 const app = express();
 app.use((req, res, next) => { res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Referrer-Policy', 'same-origin'); if (req.path.startsWith('/api')) res.setHeader('Cache-Control', 'no-store'); next(); });
 const smallJson = express.json({ limit: '50kb' });
-app.use((req, res, next) => /^\/api\/batches\/[^/]+\/photo\//.test(req.path) ? next() : smallJson(req, res, next)); app.use(express.static(path.join(__dirname, 'public')));
+app.use((req, res, next) => /^\/api\/batches\/[^/]+\/photo\//.test(req.path) ? next() : smallJson(req, res, next)); app.use(express.static(path.join(__dirname, '..', 'frontend')));
 const auth = (...roles) => (req, res, next) => {
   try { req.u = jwt.verify((req.headers.authorization || '').slice(7), SECRET); } catch { return res.status(401).json({ error: 'Please sign in again.' }); }
   if (roles.length && !roles.includes(req.u.role)) return res.status(403).json({ error: 'Your role cannot do this.' });
